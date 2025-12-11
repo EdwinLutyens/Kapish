@@ -1,207 +1,96 @@
 # Kapish
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Git Lab Project</title>
-    <link rel="stylesheet" href="styles.css">
-</head>
-<body>
-    <header>
-        <h1>Welcome to Git Practice Lab</h1>
-        <p>Learning version control with Git and GitHub</p>
-    </header>
+#!/usr/bin/env python3
+"""
+GitHub Repository Setup Script for Kapish
+Email: kapishbh@outlook.com
+"""
 
-   <main>
-        <section id="git-info">
-            <h2>Git Commands Practiced</h2>
-            <ul>
-                <li>git init</li>
-                <li>git add</li>
-                <li>git commit</li>
-                <li>git branch</li>
-                <li>git merge</li>
-                <li>git push</li>
-            </ul>
-        </section>
+import os
+import sys
+import subprocess
+from datetime import datetime
+from pathlib import Path
 
-   <section id="interactive">
-            <h2>Interactive Demo</h2>
-            <button id="colorButton">Change Background Color</button>
-            <button id="textButton">Add New Item</button>
-            <div id="output"></div>
-        </section>
-    </main>
+class GitLabSetup:
+    def __init__(self):
+        self.author = "Kapish"
+        self.email = "kapishbh@outlook.com"
+        self.github_username = "Kapish"  # Change this to your actual GitHub username
+        self.repo_name = "kapish-git-lab"
+        self.project_path = Path.cwd() / self.repo_name
+        
+    def create_directory(self):
+        """Create the project directory"""
+        print(f"Creating project directory: {self.repo_name}")
+        
+        if self.project_path.exists():
+            print(f"Directory {self.repo_name} already exists. Removing...")
+            import shutil
+            shutil.rmtree(self.project_path)
+        
+        self.project_path.mkdir(exist_ok=True)
+        os.chdir(self.project_path)
+        print(f"Working in: {self.project_path}")
+        
+    def create_files(self):
+        """Create all necessary project files"""
+        print("\nCreating project files...")
+        
+        # 1. hello.txt
+        with open("hello.txt", "w") as f:
+            f.write("Hello Git\n")
+            f.write("This is a new line from Kapish\n")
+        
+        # 2. .gitattributes
+        with open(".gitattributes", "w") as f:
+            f.write("# Auto detect text files and perform LF normalization\n")
+            f.write("* text=auto\n\n")
+            f.write("# Binary files\n")
+            f.write("*.jpg binary\n")
+            f.write("*.png binary\n")
+            f.write("*.pdf binary\n")
+            f.write("*.zip binary\n\n")
+            f.write("# Ensure shell scripts have LF line endings\n")
+            f.write("*.sh text eol=lf\n")
+        
+        # 3. README.md
+        readme_content = f"""# Git Lab Experiment - {self.author}
 
-   <footer>
-        <p>Created for Lab Experiment 5 - Git Version Control</p>
-        <p id="timestamp"></p>
-    </footer>
-    * {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    font-family: 'Arial', sans-serif;
-}
+## Author Information
+- **Name:** {self.author}
+- **Email:** {self.email}
+- **GitHub:** https://github.com/{self.github_username}
+- **Repository:** https://github.com/{self.github_username}/{self.repo_name}
+- **Date:** {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}
 
-body {
-    background-color: #f5f5f5;
-    color: #333;
-    line-height: 1.6;
-    padding: 20px;
-    max-width: 800px;
-    margin: 0 auto;
-}
+## Project Description
+This repository demonstrates Git version control workflow for Lab Experiment 5.
 
-header {
-    text-align: center;
-    padding: 30px 0;
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-    color: white;
-    border-radius: 10px;
-    margin-bottom: 30px;
-}
+## Files Created
+1. `hello.txt` - Sample text file with Git greeting
+2. `.gitattributes` - Git configuration for line ending normalization
+3. `README.md` - This documentation file
+4. `git_info.py` - Python script to display repository information
+5. `setup.py` - Python setup script
+6. `.gitignore` - Git ignore file
 
-header h1 {
-    font-size: 2.5rem;
-    margin-bottom: 10px;
-}
+## Git Commands Demonstrated
+```bash
+# Configuration
+git config --global user.name "{self.author}"
+git config --global user.email "{self.email}"
 
-header p {
-    font-size: 1.1rem;
-    opacity: 0.9;
-}
+# Repository Setup
+git init
+git add .
+git commit -m "Initial commit"
 
-main section {
-    background: white;
-    padding: 25px;
-    margin-bottom: 20px;
-    border-radius: 8px;
-    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-}
+# Branching and Merging
+git branch new-feature
+git checkout new-feature
+git checkout main
+git merge new-feature
 
-h2 {
-    color: #667eea;
-    border-bottom: 2px solid #eee;
-    padding-bottom: 10px;
-    margin-bottom: 20px;
-}
-
-ul {
-    list-style-type: none;
-    padding-left: 20px;
-}
-
-ul li {
-    padding: 8px 0;
-    border-bottom: 1px dotted #ddd;
-}
-
-ul li:before {
-    content: "✓ ";
-    color: #4CAF50;
-    font-weight: bold;
-}
-
-button {
-    background-color: #667eea;
-    color: white;
-    border: none;
-    padding: 12px 20px;
-    margin: 10px 5px;
-    border-radius: 5px;
-    cursor: pointer;
-    font-size: 16px;
-    transition: background-color 0.3s;
-}
-
-button:hover {
-    background-color: #764ba2;
-}
-
-#output {
-    margin-top: 20px;
-    padding: 15px;
-    background-color: #f8f9fa;
-    border-left: 4px solid #667eea;
-    border-radius: 4px;
-}
-
-footer {
-    text-align: center;
-    padding: 20px;
-    margin-top: 40px;
-    color: #666;
-    font-size: 0.9rem;
-    border-top: 1px solid #ddd;
-}
-
-#timestamp {
-    font-style: italic;
-    color: #888;
-}
-// DOM Elements
-const colorButton = document.getElementById('colorButton');
-const textButton = document.getElementById('textButton');
-const outputDiv = document.getElementById('output');
-const timestamp = document.getElementById('timestamp');
-const gitList = document.querySelector('ul');
-
-// Colors for background change
-const colors = ['#f5f5f5', '#e3f2fd', '#f3e5f5', '#e8f5e9', '#fff3e0'];
-let colorIndex = 0;
-
-// Git commands array
-const gitCommands = [
-    'git init',
-    'git add .',
-    'git commit -m "message"',
-    'git status',
-    'git log',
-    'git branch',
-    'git checkout -b new-feature',
-    'git merge',
-    'git push origin main',
-    'git pull origin main'
-];
-
-// Set current date and time
-function updateTimestamp() {
-    const now = new Date();
-    timestamp.textContent = `Last updated: ${now.toLocaleString()}`;
-}
-
-// Change background color
-colorButton.addEventListener('click', () => {
-    document.body.style.backgroundColor = colors[colorIndex];
-    colorIndex = (colorIndex + 1) % colors.length;
-    
-    outputDiv.innerHTML = `<p>Background color changed to: ${colors[colorIndex]}</p>`;
-    updateTimestamp();
-});
-
-// Add new Git command to list
-textButton.addEventListener('click', () => {
-    const randomCommand = gitCommands[Math.floor(Math.random() * gitCommands.length)];
-    const newItem = document.createElement('li');
-    newItem.textContent = randomCommand;
-    gitList.appendChild(newItem);
-    
-    outputDiv.innerHTML = `<p>Added new Git command: <code>${randomCommand}</code></p>`;
-    updateTimestamp();
-});
-
-// Initialize
-updateTimestamp();
-outputDiv.innerHTML = '<p>Click the buttons to interact with the page!</p>';
-
-// Add some initial Git commands to the list
-gitCommands.slice(0, 6).forEach(command => {
-    const item = document.createElement('li');
-    item.textContent = command;
-    gitList.appendChild(item);
-});
-    <script src="script.js"></script>
-</body>
-</html>
+# GitHub Integration
+git remote add origin https://github.com/{self.github_username}/{self.repo_name}.git
+git push -u origin main
